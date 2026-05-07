@@ -1,0 +1,116 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #333;
+    padding: 20px;
+}
+
+/* DOCUMENTACIÓN: Contenedor principal. Por defecto para celulares es 100% */
+.app-container {
+    background: #ffffff;
+    width: 100%;
+    max-width: 100%;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+/* DOCUMENTACIÓN: Media query para aumentar el tamaño en computadoras o tablets grandes */
+@media (min-width: 768px) {
+    .app-container {
+        max-width: 800px; /* Recuadro más grande para PC */
+        padding: 40px;
+    }
+    h2 { font-size: 1.8rem !important; }
+}
+
+.screen { display: none; text-align: center; }
+.screen.active { display: block; }
+
+h1 { color: #2c3e50; margin-bottom: 15px; }
+h2 { font-size: 1.4rem; margin-bottom: 25px; color: #34495e; transition: all 0.3s ease; }
+
+.input-group { margin: 20px 0; text-align: left; }
+.input-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #2c3e50; }
+.input-group input { width: 100%; padding: 10px; border: 2px solid #bdc3c7; border-radius: 6px; font-size: 1rem; }
+
+button {
+    background-color: #3498db; color: white; border: none; padding: 12px 25px;
+    font-size: 1.1rem; border-radius: 6px; cursor: pointer; transition: transform 0.1s ease, filter 0.2s ease;
+    width: 100%; margin-bottom: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+button:hover:not(:disabled) { filter: brightness(1.1); transform: scale(1.02); }
+
+.btn-secondary { background-color: #95a5a6; }
+
+.quiz-header { display: flex; justify-content: space-between; margin-bottom: 20px; font-weight: bold; font-size: 1.1rem; }
+#timer-display { padding: 5px 10px; border-radius: 4px; color: white; }
+#timer-display.reading-mode { background: #f39c12; } /* Naranja para tiempo de lectura */
+#timer-display.answering-mode { background: #e74c3c; } /* Rojo para tiempo de respuesta */
+
+#reading-message { font-size: 1.2rem; color: #7f8c8d; font-style: italic; margin-bottom: 20px; }
+
+.options-grid { display: flex; flex-direction: column; gap: 12px; }
+
+/* DOCUMENTACIÓN: Estilos base y COLORES DISTINTOS para las opciones de respuesta */
+.option-btn {
+    text-align: left;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.2s ease;
+}
+
+/* Colores tipo juego interactivo usando pseudo-clases */
+.option-btn:nth-child(1) { background-color: #e74c3c; color: white; border: 2px solid #c0392b; }
+.option-btn:nth-child(2) { background-color: #3498db; color: white; border: 2px solid #2980b9; }
+.option-btn:nth-child(3) { background-color: #f1c40f; color: #333; border: 2px solid #f39c12; }
+.option-btn:nth-child(4) { background-color: #9b59b6; color: white; border: 2px solid #8e44ad; }
+
+/* DOCUMENTACIÓN: Animaciones */
+@keyframes wobble {
+    0% { transform: translateX(0%); }
+    15% { transform: translateX(-5%) rotate(-5deg); }
+    30% { transform: translateX(4%) rotate(3deg); }
+    45% { transform: translateX(-3%) rotate(-3deg); }
+    60% { transform: translateX(2%) rotate(2deg); }
+    75% { transform: translateX(-1%) rotate(-1deg); }
+    100% { transform: translateX(0%); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-10px); }
+    40%, 80% { transform: translateX(10px); }
+}
+
+/* Modificadores de estado (importants para sobrescribir los colores por defecto) */
+.option-btn.correct-answer {
+    background-color: #2ecc71 !important;
+    color: white !important;
+    border-color: #27ae60 !important;
+    animation: wobble 0.6s ease-in-out; 
+}
+
+.option-btn.wrong-answer {
+    background-color: #7f8c8d !important; /* Se vuelve gris */
+    color: white !important;
+    border-color: #34495e !important;
+    animation: shake 0.5s ease-in-out; /* Nueva animación para el error */
+    opacity: 0.7;
+}
+
+.feedback { margin-top: 20px; padding: 15px; border-radius: 6px; font-weight: bold; font-size: 1.1rem; }
+.feedback.success { background-color: #d5f5e3; color: #1d8348; border: 1px solid #a3e4d7; }
+.feedback.error { background-color: #fadbd8; color: #943126; border: 1px solid #f5b7b1; }
+.hidden { display: none !important; }
