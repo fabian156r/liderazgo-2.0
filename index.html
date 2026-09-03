@@ -29,9 +29,15 @@
             <h1>Cuestionario de <span class="text-gradient">Liderazgo Operativo</span></h1>
             <p class="subtitle">Pon a prueba tus conocimientos. Lee con atención antes de responder.</p>
 
-            <div class="input-group">
-                <label for="username">Nombre del Participante</label>
-                <input type="text" id="username" placeholder="Ingresa tu nombre..." required autocomplete="off">
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="username">Nombre del Participante</label>
+                    <input type="text" id="username" placeholder="Ingresa tu nombre..." required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="exam-date">Fecha</label>
+                    <input type="date" id="exam-date">
+                </div>
             </div>
 
             <button id="start-btn">Comenzar Cuestionario <span class="btn-arrow">→</span></button>
