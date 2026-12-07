@@ -125,7 +125,16 @@ const scoreRingText = document.getElementById('score-ring-text');
 const resultEmoji = document.getElementById('result-emoji');
 
 // Por defecto la fecha es hoy, pero el participante puede cambiarla
-dateInput.value = new Date().toISOString().slice(0, 10);
+dateInput.value = fechaLocalISO();
+
+// Fecha de hoy en hora local (AAAA-MM-DD). toISOString() usa UTC y por la noche
+// adelantaba un día la fecha.
+function fechaLocalISO() {
+    const d = new Date();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${d.getFullYear()}-${mm}-${dd}`;
+}
 
 function formatoFechaLegible(iso) {
     if (!iso) return '—';
@@ -183,7 +192,7 @@ startBtn.addEventListener('click', () => {
         alert("Por favor, ingresa tu nombre para comenzar.");
         return;
     }
-    examDate = dateInput.value || new Date().toISOString().slice(0, 10);
+    examDate = dateInput.value || fechaLocalISO();
     initAudio(); // Inicializamos el audio con la interacción del usuario
     startScreen.classList.remove('active');
     quizScreen.classList.add('active');
@@ -369,7 +378,8 @@ downloadPdfBtn.addEventListener('click', () => {
     };
 
     const percentage = Math.round((score / questions.length) * 100);
-    const today = new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+    // La fecha bajo el logo es la misma que eligió el participante al inicio
+    const today = formatoFechaLegible(examDate);
 
     const logo = (typeof LOGO_DATA_URL !== 'undefined')
         ? { dataUrl: LOGO_DATA_URL, width: LOGO_WIDTH, height: LOGO_HEIGHT }
@@ -377,7 +387,7 @@ downloadPdfBtn.addEventListener('click', () => {
 
     doc.setProperties({
         title: `Resultados - ${participantName}`,
-        subject: 'Cuestionario de Liderazgo Operativo',
+        subject: 'Examen: Liderazgo Operativo y Manejo de Personal en Producción',
         author: participantName
     });
 
@@ -390,7 +400,7 @@ downloadPdfBtn.addEventListener('click', () => {
         doc.text('Reporte de Resultados', margin, 15);
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(10.5);
-        doc.text('Cuestionario de Liderazgo Operativo', margin, 23);
+        doc.text('Liderazgo Operativo y Manejo de Personal en Producción', margin, 23);
 
         if (logo) {
             const boxW = 34, boxH = 15, pad = 2;
@@ -422,7 +432,7 @@ downloadPdfBtn.addEventListener('click', () => {
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(8.5);
         doc.setTextColor(...palette.muted);
-        doc.text('Cuestionario de Liderazgo Operativo', margin, pageHeight - 9);
+        doc.text('Liderazgo Operativo y Manejo de Personal en Producción', margin, pageHeight - 9);
         doc.text(`Página ${pageIndex} de ${totalPages}`, pageWidth - margin, pageHeight - 9, { align: 'right' });
     }
 
@@ -541,7 +551,7 @@ downloadPdfBtn.addEventListener('click', () => {
         drawFooter(i, totalPages);
     }
 
-    doc.save(`Resultados_${participantName.replace(/\s+/g, '_')}.pdf`);
+    doc.save(`Resultados_LiderazgoOperativo_${participantName.replace(/\s+/g, '_')}.pdf`);
 });
 
 // Reiniciar
@@ -550,7 +560,7 @@ restartBtn.addEventListener('click', () => {
     score = 0;
     userResults = [];
     nameInput.value = '';
-    dateInput.value = new Date().toISOString().slice(0, 10);
+    dateInput.value = fechaLocalISO();
     progressFill.style.width = '0%';
     scoreRing.style.setProperty('--progress', 0);
     resultScreen.classList.remove('active');
